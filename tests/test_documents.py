@@ -45,6 +45,24 @@ class DocumentTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(row['usage']['completion_tokens'],0)
         self.assertGreater(row['generation_usage']['completion_tokens'],0)
 
+    async def test_private_characters_round_trip_and_manual_edits_cannot_replace_them(self):
+        source='甲\ueb3c乙\U000f0001丙'
+        self.engine.text='甲\ueb3c，乙\U000f0001丙。'
+        response=await self.client.post('/api/process',headers=self.headers,
+                                        json={'task':'punctuate','text':source})
+        self.assertEqual(response.status_code,200)
+        doc=response.json()
+        self.assertTrue(doc['complete'])
+        key=doc['document_id']
+        self.assertEqual(DocumentStore(self.path).load(key)['text'],self.engine.text)
+        endpoint=f'/api/documents/{key}/segments/0'
+        invalid={'text':self.engine.text.replace('\ueb3c','□'),'revision':0}
+        self.assertEqual((await self.client.patch(endpoint,headers=self.headers,json=invalid)).status_code,400)
+        revised='甲，\ueb3c乙\U000f0001丙。'
+        valid=await self.client.patch(endpoint,headers=self.headers,json={'text':revised,'revision':0})
+        self.assertEqual(valid.status_code,200)
+        self.assertEqual(self.store.load(key)['text'],revised)
+
     async def test_cancelled_document_resumes_after_restart_without_repeating_saved_segments(self):
         text='春眠不觉'*130;key=(await self.client.post('/api/documents',headers=self.headers,json={'task':'punctuate','text':text})).json()['document_id']
         self.engine.delay=.08

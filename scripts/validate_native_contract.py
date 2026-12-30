@@ -13,7 +13,7 @@ from classical.native import NativeEngine
 def main():
     engine=NativeEngine();checks=[]
     def item(text):return {'task':'punctuate','input':text,'instruction':INSTRUCTIONS['punctuate']}
-    for source in ['𠀀春眠不觉晓','甲3.14，乙有2人。\n丙丁','\t学而时习之\n不亦说乎 ','甲"乙\\丙\nroot ::= evil','e\u0301春眠不觉晓']:
+    for source in ['𠀀春眠不觉晓','甲\ueb3c乙\U000f0001丙\U00100001丁','甲3.14，乙有2人。\n丙丁','\t学而时习之\n不亦说乎 ','甲"乙\\丙\nroot ::= evil','e\u0301春眠不觉晓']:
         out=engine.generate_reader(item(source),max_new_tokens=128)
         checks.append({'name':'literal and Unicode contract','passed':out['constraint']['complete'],
                        'source':source,'candidate':out['text'],'completion_tokens':out['completion_tokens']})

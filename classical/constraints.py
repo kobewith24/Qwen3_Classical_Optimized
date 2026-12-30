@@ -34,8 +34,12 @@ class PunctuationConstraint:
 def compile_punctuation(source):
     if not isinstance(source,str) or not source.strip():raise ValueError('请输入原文。')
     if len(source)>1024:raise ValueError('约束断句单段超过 1024 字符，请分段。')
-    if any(unicodedata.category(c) in {'Cs','Co'} or (unicodedata.category(c)=='Cc' and c not in '\n\r\t') for c in source):
-        raise ValueError('原文包含无法可靠处理的控制字符或私用字符，请先校对。')
+    # Private-use code points (Co) are valid source characters. Keep them as
+    # UTF-8 literals, even when the local font has no glyph for them.
+    for char in source:
+        category = unicodedata.category(char)
+        if category == 'Cs' or (category == 'Cc' and char not in '\n\r\t'):
+            raise ValueError('原文包含无效代理码位或不支持的控制字符，请先校对。')
     fixed=unicodedata.normalize('NFC',source)
     if not skeleton(fixed).strip():raise ValueError('原文没有可断句的正文。')
     # Each literal is escaped by JSON, never interpreted as a grammar rule.
