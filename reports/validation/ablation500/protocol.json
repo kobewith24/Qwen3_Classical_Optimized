@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "task": "punctuate",
+  "role": "Independent project-level punctuation evaluation on 500 new passages. No tuning, training, test-directed prompt choice, historical answer reuse, or score-dependent exclusions. 180 existing regression and 40 reserved punctuation cases remain outside the run.",
+  "n": 500,
+  "outputs": 2500,
+  "completed": 2500,
+  "sample_sha256": "79d15003d2ef8ecb04d65c282e9d43b3abffb407662fd3ea96ca6a6e430f459c",
+  "frozen_protocol_sha256": "c251722dfec74a20e2406501dbcc9bc3a1f9b6e11e114ea91cc082b1bf8a4d4a",
+  "input_reference_sha256": "42dca5d4f8f6a9028d8cd7e6d1583d484c79d4309e65cb2f707f1dcc9ffb989a",
+  "groups": {
+    "A": [
+      "base",
+      false,
+      "zero"
+    ],
+    "B": [
+      "base",
+      true,
+      "zero"
+    ],
+    "C": [
+      "clean_2k_seed24",
+      false,
+      "zero"
+    ],
+    "D": [
+      "clean_2k_seed24",
+      true,
+      "zero"
+    ],
+    "E": [
+      "base",
+      true,
+      "two"
+    ]
+  },
+  "engine": {
+    "backend": "llama.cpp CUDA",
+    "context": 2048,
+    "seed": 24,
+    "cache_prompt": false,
+    "repeat_penalty": 1.0,
+    "temperature": 0,
+    "enable_thinking": false,
+    "max_new_tokens": 512,
+    "parallel": 1,
+    "grammar": "source-punctuation-v1"
+  },
+  "model_files": {
+    "base": {
+      "name": "base-q8_0.gguf",
+      "bytes": 4280403616,
+      "sha256": "dd6b44904e5c74486187ceb1730967d460a78956df0ceb5d9cca758345d4f289",
+      "gguf_version": 3,
+      "tensors": 398,
+      "metadata_fields": 35
+    },
+    "clean_2k_seed24": {
+      "name": "clean-q8_0.gguf",
+      "bytes": 4280403424,
+      "sha256": "ead9ab7d90dbcc16c94114f684b2c5c2332f2208300304719c0a39fddfa692d7",
+      "gguf_version": 3,
+      "tensors": 398,
+      "metadata_fields": 32
+    }
+  },
+  "source_sha256": {
+    "classical/native.py": "116dc592ce2d6dd0e9eae137109a7fd3f62aa5b7da7cbdaa79a4d82391a9d606",
+    "classical/core.py": "fb50c3977d00d0845f0e9684e878e04060b7b9c65693ef27f8cfacc5b0d0d5e2",
+    "classical/constraints.py": "a48140626e95e0cde84a2239d3dacec51de1bdbae3ad5e2ed1e959a2700e0ed1"
+  },
+  "binary_sha256": "04672f0e3d4b919a7304c4cca40ec99fd943d0503611e0ef25d1f3d57be3da26",
+  "fingerprints": {
+    "A": "13a9f5421cb9f5f5f2cb3519caf294e57ce0f945e1e7164b99f0eefdb096ccb5",
+    "B": "6a677720e3f9ad52e58bbdd243b8d25a0050f24522b05335bcabcf30666eb9ee",
+    "E": "6a677720e3f9ad52e58bbdd243b8d25a0050f24522b05335bcabcf30666eb9ee",
+    "C": "086a019662658187818a8e0a43a1d9bd2cd2c3bbb8a4f237e9c97a44867a6091",
+    "D": "5414d57fcd6405d934692181bfe2669587132d838801a9519b1fbdee43907b58"
+  },
+  "prompt_sha256": {
+    "A": "3403540568c2d7d6c3c3a0cb6366aa71217dd431ec7599c8308438dc66217323",
+    "B": "3403540568c2d7d6c3c3a0cb6366aa71217dd431ec7599c8308438dc66217323",
+    "C": "3403540568c2d7d6c3c3a0cb6366aa71217dd431ec7599c8308438dc66217323",
+    "D": "3403540568c2d7d6c3c3a0cb6366aa71217dd431ec7599c8308438dc66217323",
+    "E": "c623739ae200f51ec6d4dc05b711c162eb17f8a68833c92b2fc7cc82483a129a"
+  },
+  "example_ids": [
+    "7bdc3b0418682b6b22d56c27",
+    "deae2148d176671c6e6b372c"
+  ],
+  "selection": {
+    "dataset": "beibeifeng/open-chinese-guji-structured",
+    "revision": "f477d50e5827d9e90aecea7b5254c7445ff3b434",
+    "license": "CC BY-SA 4.0",
+    "source": "Chinese Wikisource contributors, via OpenGuji-Structured, beibeifeng",
+    "shards": {
+      "parquet/guji_gold-0000.parquet": "c9efd22870b838fa178860d64067937078ea3fa96a3147d88b9833235cdbd7be",
+      "parquet/guji_gold-0001.parquet": "a97c9792e043e30e9082975660b157da8aa254744ad322d98aefff071c6ed63f",
+      "parquet/guji_gold-0002.parquet": "8b74b603feeb91b839239e6322509c3d4e8b4e2281ceb04d67d4372a51089b1a",
+      "parquet/guji_gold-0003.parquet": "129c4464b791a2018dc84e6467130b20e4172aa5b20009bb058e0f2dd66f14b4",
+      "parquet/guji_gold-0005.parquet": "df1d5c98fd7014b20e58d3550bba7353b96dde70693bb7d31149c57876ec1b00",
+      "parquet/guji_gold-0006.parquet": "647a5bec1ca4ad892535727e6017d2938a93e3c5cf8bf0f49ab2482adfeff1e0"
+    },
+    "seed": 24,
+    "length_ranges": {
+      "short": [
+        60,
+        99
+      ],
+      "medium": [
+        110,
+        159
+      ],
+      "long": [
+        175,
+        220
+      ]
+    },
+    "per_book": {
+      "short": 3,
+      "medium": 4,
+      "long": 3
+    },
+    "category_books": {
+      "经": [
+        "經學通論",
+        "易童子問",
+        "東坡易傳",
+        "七經小傳",
+        "韓詩外傳",
+        "融堂四書管見",
+        "經學歷史",
+        "經傳釋詞",
+        "春秋公羊经何氏释例",
+        "尚書古文疏證",
+        "洪範傳 (歸有光)",
+        "讀四書大全說"
+      ],
+      "史": [
+        "華陽國志",
+        "吳越春秋",
+        "大唐西域記",
+        "文史通義",
+        "讀史方輿紀要",
+        "明史紀事本末",
+        "宋論",
+        "唐才子傳",
+        "武林舊事",
+        "酌中志",
+        "郡齋讀書志",
+        "文獻通考",
+        "宋史紀事本末"
+      ],
+      "子": [
+        "抱朴子",
+        "說苑",
+        "鶴林玉露",
+        "酉陽雜俎",
+        "唐語林",
+        "新書",
+        "日知錄",
+        "文子",
+        "北夢瑣言",
+        "老學庵筆記",
+        "宣和畫譜",
+        "林泉高致集",
+        "潛夫論"
+      ],
+      "集": [
+        "昭明文選",
+        "白氏長慶集",
+        "曹子建集",
+        "柳河東全集",
+        "潁濱文鈔",
+        "大明太祖高皇帝御製文集",
+        "白雨齋詞話",
+        "恕谷後集",
+        "六一詩話",
+        "詩品",
+        "文木山房集",
+        "湛然居士文集"
+      ]
+    },
+    "selected_page_count": 342,
+    "selected_block_count": 500,
+    "dedup": "Distinct book title keys. NFKC, strip punctuation and whitespace, zhconv zh-cn. No exact 20-character shared substring with a prior input or target or a different selected excerpt. Exclude near matches by 6-character anchor and SequenceMatcher >=0.85 with length ratio >=0.7.",
+    "selection": "Deterministic priorities. Exclude addenda and embedded glosses, the annotated Shitong edition, homogeneous regular verse and editorial markers. Gold content, single paragraph line, sentence-aligned. No evaluation outcomes read. Metadata offsets within the whitespace-stripped zero-indexed line. Removed layout whitespace in references and stripped punctuation to create inputs. Preserved original glyphs.",
+    "reference_not_in_grammar": 34
+  },
+  "inference": {
+    "unit": "book",
+    "paired": true,
+    "strata": "经史子集",
+    "draws": 10000,
+    "seed": 24,
+    "method": "numpy.default_rng / percentile interval (linear interpolation), 95%, unadjusted",
+    "numpy": "2.5.4"
+  },
+  "contrasts": [
+    "C-A",
+    "D-B",
+    "B-A",
+    "D-C",
+    "D-E",
+    "E-B",
+    "(D-C)-(B-A)"
+  ],
+  "scoring": "Primary mean of strict per-passage boundary F1, zero for any change of nonpunctuation body (whitespace ignored, NFC). Secondary raw boundary F1, strict typed F1, body preservation, CER and token cap diagnostics. Score returned text unchanged, including length-limited cases. Responses missing due to infrastructure errors must be completed before reporting.",
+  "execution": "Fixed shuffled passage order, seed 24. Passes A/B/E (base), then C/D (tuned). Rotate conditions within passage. Fresh generations only. Infrastructure interruptions resume from the last validated record.",
+  "duration_seconds": 7631.21
+}
